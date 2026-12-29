@@ -11,6 +11,11 @@ This repository contains the semester's web development practicals and assignmen
 
 Each experiment has its own instructions. Experiments 7–9 require a MongoDB instance or Atlas connection. The API integration test uses a temporary MongoDB server.
 
+## Assignments
+
+- [Assignment 4 — Railway Ticket Booking GraphQL API](Assignment%204/README.md)
+- [Assignment 5 — Student Records REST API](Assignment%205/README.md)
+
 ## Earlier work
 
 The earlier experiments and assignments remain in their original folders.
