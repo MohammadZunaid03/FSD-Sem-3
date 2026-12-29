@@ -1,0 +1,25 @@
+{
+  "name": "fsd-sem3-student-mongodb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FSD Semester 3 MongoDB and Express practicals",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "setup": "node experiments/experiment7.js",
+    "crud": "node experiments/experiment8.js",
+    "start": "node server.js",
+    "test": "node --test test/integration.test.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "mongodb": "^6.20.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.0"
+  }
+}
