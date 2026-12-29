@@ -1,11 +1,10 @@
 {
-  "name": "ex5",
+  "name": "ex6",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "EX6.JS",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node EX6.JS"
   },
   "keywords": [],
   "author": "",

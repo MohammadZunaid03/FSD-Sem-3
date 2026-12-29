@@ -2,10 +2,10 @@
   "name": "api-module",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "SERVER.JS",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node SERVER.JS",
+    "start:student": "node SERVER2.JS"
   },
   "keywords": [],
   "author": "",

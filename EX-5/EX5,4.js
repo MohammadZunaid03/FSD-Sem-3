@@ -10,10 +10,6 @@ let students = [
     { id: 4, name: 'Mohd Ahtasham ', branch: 'ECE', age: 20 }
 ];
 
-app.get('/students', (req, res) =>{
-    res.send("server is running");
-
-  });
   // Get operations = display all students
   app.get('/students',(req,res)=>{
     res.json(students);
@@ -22,10 +18,6 @@ app.get('/students', (req, res) =>{
     const newStudent = req.body;
     students.push(newStudent);
     res.status(201).json({message:"Student added succesfully",student:newStudent});
-  });
-  app.listen(3005,()=>{
-    console.log("server running at port 3005");
-       
   });
 
 
