@@ -1,13 +1,11 @@
 {
-  "name": "fsd-sem3-student-mongodb",
+  "name": "fsd-ex-9",
   "version": "1.0.0",
   "private": true,
-  "description": "FSD Semester 3 MongoDB and Express practicals",
+  "description": "Experiment 9 - Express and MongoDB student REST API",
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "setup": "node experiments/experiment7.js",
-    "crud": "node experiments/experiment8.js",
     "start": "node server.js",
     "test": "node --test test/integration.test.js"
   },

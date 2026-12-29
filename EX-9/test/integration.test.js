@@ -10,7 +10,7 @@ const run = promisify(execFile);
 const root = path.resolve(__dirname, '..');
 
 // This test starts a temporary real mongod. It never uses the configured database.
-test('Experiments 7–9 against a temporary MongoDB server', { timeout: 300000 }, async () => {
+test('Experiment 9 against a temporary MongoDB server', { timeout: 300000 }, async () => {
   let mongo, client, server;
   try {
     mongo = await MongoMemoryServer.create();
@@ -19,23 +19,6 @@ test('Experiments 7–9 against a temporary MongoDB server', { timeout: 300000 }
     const connection = await connectToDatabase(uri);
     client = connection.client;
     const { db, students } = connection;
-
-    const setup = await run(process.execPath, ['experiments/experiment7.js'], { cwd: root, env });
-    assert.match(setup.stdout, /students \(created\)/);
-    assert.equal((await db.listCollections({ name: 'students' }).toArray()).length, 1);
-
-    const first = await run(process.execPath, ['experiments/experiment8.js'], { cwd: root, env });
-    assert.match(first.stdout, /Inserted count: 5/);
-    assert.match(first.stdout, /Update matched: 1 modified: 1/);
-    assert.match(first.stdout, /Deleted count: 1/);
-    assert.equal(await students.countDocuments({}), 4);
-    assert.equal((await students.findOne({ email: 'rahul.exp8@example.com' })).age, 22);
-    assert.equal(await students.countDocuments({ age: { $gt: 20 } }), 3);
-    assert.equal(await students.countDocuments({ email: 'sara.exp8@example.com' }), 0);
-
-    const second = await run(process.execPath, ['experiments/experiment8.js'], { cwd: root, env });
-    assert.match(second.stdout, /Inserted count: 1/);
-    assert.equal(await students.countDocuments({}), 4);
 
     server = spawn(process.execPath, ['server.js'], { cwd: root, env });
     const base = await new Promise((resolve, reject) => {
@@ -72,7 +55,7 @@ test('Experiments 7–9 against a temporary MongoDB server', { timeout: 300000 }
     assert.equal((await students.findOne({ email: student.email })).age, 21);
     const listed = await request('GET', '/students');
     assert.equal(listed.status, 200);
-    assert.equal(listed.data.length, 5);
+    assert.equal(listed.data.length, 1);
     const updated = await request('PUT', `/students/${id}`, { ...student, age: 22 });
     assert.equal(updated.status, 200);
     assert.equal(updated.data.age, 22);
